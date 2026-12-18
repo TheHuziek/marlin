@@ -255,15 +255,20 @@ async fn lista_de_publicaciones() -> Result<String, Box<dyn Error>> {
     // Por ejemplo, si tuvieras una función `obtener_publicaciones()` que devuelve un `Vec<Publicacion>`, podrías hacer algo como:
     // let publicaciones = obtener_publicaciones().await?;
     // let result_string = serde_json::to_string(&publicaciones)?;
-    let pool = MySqlPool::connect("mysql://user:pass@host/database").await?;
-    let publicaciones = sqlx::query_as!(
-        Publicacion,
-        r#"
-        SELECT id, titulo, contenido, fecha_creacion
-        FROM publicaciones
-        ORDER BY fecha_creacion DESC
-        "#
-    );
+    // let pool = MySqlPool::connect("mysql://user:pass@host/database").await?;
+    // let publicaciones = sqlx::query_as!(
+    //     Publicacion,
+    //     r#"
+    //     SELECT id, titulo, contenido, fecha_creacion
+    //     FROM publicaciones
+    //     ORDER BY fecha_creacion DESC
+    //     "#
+    // );
+    let publicaciones = vec![
+        json!({"id": 1, "titulo": "Publicación 1", "contenido": "Contenido de la publicación 1", "fecha_creacion": "2024-06-01"}),
+        json!({"id": 2, "titulo": "Publicación 2", "contenido": "Contenido de la publicación 2", "fecha_creacion": "2024-06-02"}),
+        json!({"id": 3, "titulo": "Publicación 3", "contenido": "Contenido de la publicación 3", "fecha_creacion": "2024-06-03"})
+    ];
     let result_string = serde_json::to_string(&publicaciones)?;
     Ok(result_string)
 }

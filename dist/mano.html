@@ -1,113 +1,143 @@
-<!DOCTYPE html>
+</html><!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Red Social Universitaria - Feed</title>
+    <title>CampusConnect — Red Universitaria</title>
 
-    <link rel="stylesheet" href="/assets/css/mano.css">
+    <link rel="stylesheet" href="assets/css/mano.css">
+    <script src="assets/js/mano.js" defer></script>
+
 </head>
-
 <body>
 
-    <!-- Navegación Superior -->
-    <header>
-        <div class="logo">CampusConnect</div>
-        <input type="search" placeholder="Buscar usuarios o temas...">
-        <div>
-            <span style="font-size: 20px; cursor: pointer;">🔔</span>
-        </div>
-        <div class="nav-profile-container">
-            <div class="profile-trigger">
-                <img src="https://via.placeholder.com/32" alt="Mi Avatar" class="avatar-small">
-                <span>Mi Usuario</span>
+    <!-- Barra Superior -->
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">CampusConnect</div>
+
+            <nav class="desktop-tabs" aria-label="Navegación principal">
+                <button class="desktop-tab active" data-target="inicio">Inicio</button>
+                <button class="desktop-tab" data-target="crear">Crear</button>
+                <button class="desktop-tab" data-target="perfil">Perfil</button>
+            </nav>
+
+            <div class="topbar-controls">
+                <div class="campus">
+                    <select name="campus" id="campus-select" aria-label="Seleccionar campus">
+                        <optgroup label="Sinaloa">
+                            <option value="mochis">Mochis</option>
+                            <option value="mazatlan" selected>Mazatlán</option>
+                        </optgroup>
+                        <optgroup label="Jalisco">
+                            <option value="guadalajara">Guadalajara</option>
+                            <option value="zapopan">Zapopan</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <button class="icon-btn" id="notif-btn" title="Notificaciones" aria-label="Notificaciones">
+                    🔔
+                    <span class="badge-dot" id="notif-dot"></span>
+                </button>
             </div>
-
-
-        </div> <!-- Menú Desplegable -->
-
+        </div>
     </header>
 
-    <!-- Contenido Principal -->
-    <main>
-        <div class="nav-profile-container">
-            <div class="campus">
-                <select name="campus" id="campus-select">
-                    <optgroup label="Sinaloa">
-                        <option value="mochis">Mochis</option>
-                        <option value="mazatlan">Mazatlán</option>
-                    </optgroup>
-                    <optgroup label="Jalisco">
-                        <option value="guadalajara">Guadalajara</option>
-                        <option value="zapopan">Zapopan</option>
-                    </optgroup>
-                </select>
+    <!-- Contenedor de Vistas -->
+    <main class="app-shell">
+
+        <!-- VISTA 1: INICIO (Historias + Feed Cronológico) -->
+        <section id="view-inicio" class="view active">
+            <div class="campus-banner">
+                <span>Campus activo: <strong id="campus-label">Mazatlán (Sinaloa)</strong></span>
+                <span id="post-count-label">2 publicaciones</span>
             </div>
-        </div>
-        <!-- Carrusel de Historias / Estados -->
-        <section class="stories-container">
-            <div class="story-item">
-                <div class="story-avatar">
-                    <img src="https://via.placeholder.com/56" alt="Usuario">
+
+            <div class="stories-card" aria-label="Historias del campus">
+                <div class="story">
+                    <div class="story-ring"><div class="story-avatar">TU</div></div>
+                    <span class="story-name">Tu historia</span>
                 </div>
-                <span class="story-username">tu_historia</span>
+                <div class="story">
+                    <div class="story-ring"><div class="story-avatar">IS</div></div>
+                    <span class="story-name">ing_sistemas</span>
+                </div>
+                <div class="story">
+                    <div class="story-ring"><div class="story-avatar">CS</div></div>
+                    <span class="story-name">club_software</span>
+                </div>
+                <div class="story">
+                    <div class="story-ring"><div class="story-avatar">AP</div></div>
+                    <span class="story-name">apuntes_bd</span>
+                </div>
             </div>
-            <div class="story-item">
-                <div class="story-avatar">
-                    <img src="https://via.placeholder.com/56" alt="Usuario">
-                </div>
-                <span class="story-username">maria_cs</span>
-            </div>
-            <div class="story-item">
-                <div class="story-avatar">
-                    <img src="https://via.placeholder.com/56" alt="Usuario">
-                </div>
-                <span class="story-username">club_ia</span>
-            </div>
-            <div class="story-item">
-                <div class="story-avatar">
-                    <img src="https://via.placeholder.com/56" alt="Usuario">
-                </div>
-                <span class="story-username">nexus</span>
-            </div>
-            <div class="story-item">
-                <div class="story-avatar">
-                    <img src="https://via.placeholder.com/56" alt="Usuario">
-                </div>
-                <span class="story-username">hexacrews</span>
+
+            <div id="feed-list"></div>
+        </section>
+
+        <!-- VISTA 2: CREAR PUBLICACIÓN -->
+        <section id="view-crear" class="view">
+            <div class="card-box">
+                <h2>Nueva publicación</h2>
+                <form id="create-post-form">
+                    <div class="form-group">
+                        <label for="post-tag">Etiqueta o materia</label>
+                        <input type="text" id="post-tag" placeholder="Ej. Cálculo Vectorial, Hackathon, Apuntes" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="post-text">¿Qué quieres compartir con tu campus?</label>
+                        <textarea id="post-text" rows="4" placeholder="Comparte apuntes, dudas o eventos estudiantiles..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Publicar en el feed</button>
+                </form>
             </div>
         </section>
 
-        <!-- Feed Cronológico: Publicación 1 -->
-        <article class="post-card">
-            <header class="post-header">
-                <img src="https://via.placeholder.com/32" alt="Avatar">
-                <span class="username">comunidad_ing</span>
-            </header>
-
-            <div class="post-image">
-                <img src="https://via.placeholder.com/470x470" alt="Contenido del Post">
-            </div>
-
-            <div class="post-actions">
-                <button class="action-btn">❤️</button>
-                <button class="action-btn">💬</button>
-                <button class="action-btn">✈️</button>
-            </div>
-
-            <div class="post-details">
-                <div class="likes-count">124 Me gusta</div>
-                <div class="caption">
-                    <span>comunidad_ing</span>
-                    ¡Listos los equipos para el hackathon de este fin de semana! 🚀💻
+        <!-- VISTA 3: PERFIL ESTUDIANTIL -->
+        <section id="view-perfil" class="view">
+            <div class="card-box">
+                <div class="profile-header">
+                    <div class="profile-avatar-lg">EU</div>
+                    <div>
+                        <h2 style="margin-bottom: 2px;">Estudiante Universitario</h2>
+                        <div class="post-meta" id="profile-campus">Campus Mazatlán · Ingeniería en Software</div>
+                    </div>
                 </div>
-                <div class="timestamp">HACE 2 HORAS</div>
+                <div class="stats-row">
+                    <div>
+                        <div class="stat-num" id="stat-posts">2</div>
+                        <div class="stat-label">Publicaciones</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">148</div>
+                        <div class="stat-label">Seguidores</div>
+                    </div>
+                    <div>
+                        <div class="stat-num">92</div>
+                        <div class="stat-label">Siguiendo</div>
+                    </div>
+                </div>
             </div>
-        </article>
-        
+        </section>
+
     </main>
 
-</body>
+    <!-- Barra Inferior (3 opciones) -->
+    <nav class="bottom-nav" aria-label="Navegación móvil">
+        <button class="nav-btn active" data-target="inicio">
+            <span class="nav-ico">🏠</span>
+            <span>Inicio</span>
+        </button>
+        <button class="nav-btn" data-target="crear">
+            <span class="nav-ico">➕</span>
+            <span>Crear</span>
+        </button>
+        <button class="nav-btn" data-target="perfil">
+            <span class="nav-ico">👤</span>
+            <span>Perfil</span>
+        </button>
+    </nav>
 
+</body>
 </html>
